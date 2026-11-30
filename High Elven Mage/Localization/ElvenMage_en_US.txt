@@ -5,7 +5,7 @@
 
 "SKILL_elven_mage_shocking_presence_trait_NAME" = "Arcane Pulse"
 "SKILL_elven_mage_shocking_presence_trait_DESCRIPTION" = "At the end of the turn, all enemies next to the sentinel will be shocked."
-"SKILL_elven_mage_shocking_presence_trait_DESCRIPTION_DATA" = "Damage: <style="damage">{description_damage} {icon#damageMagical}</style>"
+"SKILL_elven_mage_shocking_presence_trait_DESCRIPTION_DATA" = "Damage: <style="damage">{desc_damage} {icon#damageMagical}</style>"
 
 
 "SKILL_elven_mage_triple_bolt_NAME" = "Tel'Quesir Bolt"
@@ -19,12 +19,12 @@
 "SKILL_elven_mage_timelapse_NAME" = "Timelapse"
 "SKILL_elven_mage_timelapse_DESCRIPTION" = "Enemies adjacent to the sentinel are trapped in a temporal prison and damaged upon exiting."
 "SKILL_elven_mage_timelapse_DESCRIPTION_DATA" = "Damage: <style="damage">{damage}</style> {icon#damageMagical}\nDisplacement duration: <style="highlight">{duration} {icon#turns}</style>\nRange: <style="highlight">SENTINEL</style>"
-"SKILL_elven_mage_timelapse_DESCRIPTION_EXTRA" = "<style="extra">Does not affect bosses.</style>"
+"SKILL_elven_mage_timelapse_DESCRIPTION_EXTRA" = "<style="extra">Deals damage to bosses and props.</style>"
 
-"SKILL_elven_mage_time_dilation_NAME" = "Time Dilation"
-"SKILL_elven_mage_time_dilation_DESCRIPTION" = "The High Elven Mage bends time to give himself an additional skill use on this turn."
-"SKILL_elven_mage_time_dilation_DESCRIPTION_EPIC" = "<style="epic">EPIC:</style> If the mage is standing next to the sentinel, all of his cooldowns will be refreshed."
-"SKILL_elven_mage_time_dilation_DESCRIPTION_DATA" = "EPIC cooldown reduction: <style="highlight">{cooldownOffset} {icon#turns}</style>\nRange: <style="highlight">SELF</style>"
+"SKILL_elven_mage_self_effacement_NAME" = "Self-Effacement"
+"SKILL_elven_mage_self_effacement_DESCRIPTION" = "The High Elven Mage sacrifices his attack damage in exchange for increased damage on <style="highlight">Arcane Pulse</style>."
+"SKILL_elven_mage_self_effacement_DESCRIPTION_DATA" = "Damage bonus: <style="buff">+{damageStat}</style>\nDuration: <style="highlight">{duration} {icon#turns}</style>\nRange: <style="highlight">SELF</style>"
+"SKILL_elven_mage_self_effacement_DESCRIPTION_EXTRA" = "<style="extra">The mage's attack stat is reduced to 1.</style>"
 
 "SKILL_elven_mage_celestial_pull_NAME" = "Celestial Pull"
 "SKILL_elven_mage_celestial_pull_DESCRIPTION" = "Causes the sentinel to release a burst of magic that damages and <style="concept">pulls in</style> enemies within a {aoeRadius}-hex radius."
@@ -40,9 +40,18 @@
 
 
 
+
+
+
+
 "SKILL_elven_mage_gravity_bind_NAME" = "Gravity Binding"
 "SKILL_elven_mage_gravity_bind_DESCRIPTION" = "Enemies adjacent to the sentinel are damaged and <style="concept">rooted</style>."
 "SKILL_elven_mage_gravity_bind_DESCRIPTION_DATA" = "Damage: <style="damage">{damage}</style> {icon#damageMagical}\nRooted duration: <style="highlight">{rootDuration} {icon#turns}</style>"
+
+"SKILL_elven_mage_time_dilation_NAME" = "Time Dilation"
+"SKILL_elven_mage_time_dilation_DESCRIPTION" = "The High Elven Mage bends time to give himself an additional skill use on this turn."
+"SKILL_elven_mage_time_dilation_DESCRIPTION_EPIC" = "<style="epic">EPIC:</style> If the mage is standing next to the sentinel, all of his cooldowns will be refreshed."
+"SKILL_elven_mage_time_dilation_DESCRIPTION_DATA" = "EPIC cooldown reduction: <style="highlight">{cooldownOffset} {icon#turns}</style>\nRange: <style="highlight">SELF</style>"
 
 "SKILL_elven_mage_second_sentinel_NAME" = "Second Sentinel"
 "SKILL_elven_mage_second_sentinel_DESCRIPTION" = "Summons a second ball of magical energy that can be moved around within the mage's range, dealing damage to enemies it passes through.\n\n<style="highlight">Recast:</style> Moves the sentinel to the target location."

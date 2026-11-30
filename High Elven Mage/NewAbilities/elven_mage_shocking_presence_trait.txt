@@ -13,13 +13,13 @@
         "02"
         {
             "var_type"              "FIELD_EXPRESSION"
-            "damage"                "ceil(stat(%TARGET, #level)/2)"
+            "damage"                "stat(%TARGET, #shockDamage)"
         }
 
         "03"
         {
             "var_type"              "FIELD_EXPRESSION"
-            "description_damage"    "ceil(stat(%CASTER, #level)/2)"
+            "desc_damage"           "stat(%CASTER, #shockDamage)"
         }
     }
 

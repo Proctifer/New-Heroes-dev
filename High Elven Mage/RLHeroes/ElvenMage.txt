@@ -23,6 +23,8 @@
 			"armor_gain_passTurn"	"0"
 			"baseDamage"			"4"
 
+			"shockDamage"			"1"
+
 			"rangedAttackRange"		"3" 
 			"rangedAttackMinRange"	"2"
 			
@@ -45,7 +47,7 @@
  			"2" 
  			{
  				"1" "elven_mage_timelapse"
-				"2"	"elven_mage_time_dilation"
+				"2"	"elven_mage_self_effacement"
  			}
 
  			"3"
@@ -92,6 +94,8 @@
 			"armor_gain_passTurn"	"0"
 			"baseDamage"			"5"
 
+			"shockDamage"			"1"
+
 			"rangedAttackRange"		"4" 
 			"rangedAttackMinRange"	"2"
 			
@@ -113,6 +117,8 @@
 			"armor_regen_per_turn"	"0"
 			"armor_gain_passTurn"	"0"
 			"baseDamage"			"6"
+
+			"shockDamage"			"2"
 
 			"rangedAttackRange"		"4" 
 			"rangedAttackMinRange"	"2"

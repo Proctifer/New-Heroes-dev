@@ -75,7 +75,6 @@
                                 "Center"      "hexPosition(%hexa)"
                                 "Radius"      "0"
                                 "Teams"       "TEAM_ENEMY"
-                                "CustomFilter""customUnitFilter(#theUnit, not(isOnState(%theUnit, #BOSS)))"
                             }
 
                             "IteratorName" "#newTarget"
@@ -112,6 +111,38 @@
         
             "Actions"    
             {
+                "ActOnTargets"{
+                    "Target"{
+                        "Center"                "unitPosition(%sentinel)"
+                        "Radius"                "1"
+                        "Teams"                 "TEAM_ENEMY"
+                        "CustomFilter"          "customUnitFilter(#theUnit, isOnState(%theUnit, #BOSS) || isOnState(%theUnit, #NO_SKULL))"
+                    }
+                    "IteratorName" "#boss"
+                    "Actions"
+                    {
+                        "Hit"
+                        {
+                            "Target"        "%boss"
+                            "EffectName"    "ArcaneSentryHitFXMega" 
+                            "Tags"          "stringList(#MAGICAL, #AOE)"
+
+                            "InitActions"
+                            {
+                                "AddDamage"
+                                {
+                                    "Type"          "DAMAGE_MAGICAL" 
+                                    "Damage"        "expr(%damage)"
+                                }
+                            }
+
+                            "Actions"
+                            {
+                            }
+                        }
+                    }
+                }
+                
                 "AttachEffect"
                 {
                     "EffectName"                "TeslaLightningBallExplosionFXMega"
@@ -560,8 +591,6 @@
         {
             "Icon"          "EtherealLink"
             "IconPriority"  "10"
-
-            
         }
     }
 }

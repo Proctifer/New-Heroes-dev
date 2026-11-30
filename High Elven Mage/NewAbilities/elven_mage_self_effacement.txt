@@ -1,0 +1,85 @@
+"elven_mage_self_effacement"
+{
+    "AbilityBehavior"       "UNIT_TARGET | POSITIVE_EFFECT"
+    "AbilityTeamFilter"     "TEAM_FRIENDLY"
+    "AnimationID"           "SpellCastB"
+    "CastFXId"              "BarbarianBerserkRitualCastFXMega"
+    "Icon"                  "Effacement"
+    "AbilityCastRange"      "0"
+    "AbilityCooldown"       "3"
+    "AbilityAPCost"         "1"
+
+    "AbilitySpecial"
+    {
+        "01"
+        {
+            "var_type"          "FIELD_FLOAT"
+            "duration"          "2"
+        }
+
+        "02"
+        {
+            "var_type"          "FIELD_EXPRESSION"
+            "damageStat"        "stat(%CASTER, #attackDamage)"
+        }
+    }
+
+    "OnAbilityAction"
+    {
+        "SetToContext"
+        {
+            "Context"   "currentContext()"
+            "Key"       "#shockStat"
+            "Value"     "stat(%CASTER, #shockDamage)"
+            "Type"      "FIELD_FLOAT"
+        }
+        
+        "SetStat"
+        {
+            "Target"        "%TARGET"
+            "Stat"          "#shockDamage"
+            "Value"         "stat(%CASTER, #attackDamage)"
+        }
+        
+        "ApplyModifier"
+        {
+            "ModifierName"      "modifier_elven_mage_effacement"
+            "Target"            "%TARGET"
+            "Duration"          "%duration"
+
+            "Params"
+            {
+                "shockStat" 
+                { 
+                    "type"      "FIELD_FLOAT"
+                    "value"     "%shockStat"
+                }
+            }
+        }
+    }
+
+    "Modifiers"
+    {
+        "modifier_elven_mage_effacement"
+        {
+            "Icon"              "EtherealLink"
+            "IconPriority"      "50"
+
+            "PropertiesAdd"
+            {
+                "extraDamage"   "%attackStat * -1"
+            }
+
+            "OnRemoved"
+            {
+                "SetStat"
+                {
+                    "Target"        "%TARGET"
+                    "Stat"          "#shockDamage"
+                    "Value"         "%shockStat"
+                }
+            }
+            
+        }
+    }
+}

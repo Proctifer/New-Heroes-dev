@@ -33,9 +33,13 @@
 "SKILL_elven_mage_sacrifice_NAME" = "Sentinel Sacrifice"
 "SKILL_elven_mage_sacrifice_DESCRIPTION" = "The sentinel is overloaded with energy and explodes, dispersing {numberOfBolts} bolts to enemies in a {aoeRadius}-hex radius and damaging them."
 "SKILL_elven_mage_sacrifice_DESCRIPTION_DATA" = "Damage: <style="damage">{damage}</style> {icon#damageMagical}\nRange: <style="highlight">SENTINEL</style>"
+"SKILL_elven_mage_sacrifice_DESCRIPTION_EXTRA" = "<style="extra">Targets may be repeated.</style>"
 
 
-"COMBAT_MODIFIER_modifier_timelapsed_TITLE" = "Temporal Displacement"
+"COMBAT_MODIFIER_modifier_elven_mage_effacement_TITLE" = "Effacement"
+"COMBAT_MODIFIER_modifier_timelapsed_DESCRIPTION" = "The High Elven Mage's attack is reduced in exchange for increased <style="highlight">Arcane Pulse</style> damage."
+
+"COMBAT_MODIFIER_modifier_elven_mage_effacement_TITLE" = "Temporal Displacement"
 "COMBAT_MODIFIER_modifier_timelapsed_DESCRIPTION" = "This unit has been removed from the encounter and will return at the end of the duration."
 
 

@@ -34,7 +34,7 @@
             {
                 "Conditional"
                 {
-                    "Condition" "isOnState(%TARGET, #BURNING) && hasTags(hitTags(%HIT), #BURNDAMAGE)"
+                    "Condition" "isOnState(%TARGET, #BURNING) && (hasTags(hitTags(%HIT), #BURNDAMAGE) || hasModifier(%ATTACKER, #fire_floor_tile_modifier))"
 
                     "Actions" 
                     {

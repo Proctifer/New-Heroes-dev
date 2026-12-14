@@ -1,4 +1,4 @@
-"UNIT_ALCHEMIST_NAME_0001" = "Alchemist"
+"UNIT_ALCHEMIST_NAME_0001" = "Sulfur Alchemist"
 "UNIT_ALCHEMIST_LORE" = "These dwarven intellectuals collect powerful materials to be mixed together for potent effects."
 
 "SKILL_musketeer_steady_aim_trait_NAME" = "Steady Aim"

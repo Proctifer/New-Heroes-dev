@@ -1,6 +1,6 @@
 "time_wizard_retcon"
 {
-    "AbilityBehavior"       "UNIT_TARGET | POSITIVE_EFFECT"
+    "AbilityBehavior"       "UNIT_TARGET | POSITIVE_EFFECT | DOESNT_CONSUME_MOVE | FAKE_ACTION"
     "AbilityTeamFilter"     "TEAM_FRIENDLY"
 
     "AnimationID"           "Attack"
@@ -10,7 +10,7 @@
 
     "AbilityCastRange"      "stat(%CASTER, #rangedAttackRange)"
     "AbilityCooldown"       "3"
-    "AbilityAPCost"         "1"
+    "AbilityAPCost"         "0"
 
 
     "AbilitySpecial"
@@ -18,28 +18,129 @@
         "01"
         {
             "var_type"          "FIELD_FLOAT"
-            "duration"          "2"
+            "duration"          "1"
         }
     }
 
 
     "OnAbilityAction"
     {
-        "RemoveModifier"
-        {
-            "ModifierTag"    "shield"
-            "Target"         "%TARGET"
-        }
-
         "ApplyModifier"
         {
-            "ModifierName"    "retcon_shield_modifier"
-            "Target"         "%TARGET"
+            "ModifierName"    "retcon_save_state_modifier"
+            "Target"          "%TARGET"
+            "Duration"        "%duration"
         }
     }
 
     "Modifiers"
     {
+        "retcon_save_state_modifier"
+        {
+            "Icon"          "Summoned"
+            "IconPriority"  "20"
+            
+            "OnTurnStarted"
+            {
+                "SetToContext"
+                {
+                    "Context"   "currentContext()"
+                    "Key"       "#targetPosition"
+                    "Value"     "unitPosition(%TARGET)"
+                    "Type"      "FIELD_OBJECT"
+                }
+
+                "SetToContext"
+                {
+                    "Context"   "currentContext()"
+                    "Key"       "#targetHealth"
+                    "Value"     "stat(%TARGET, #health)"
+                    "Type"      "FIELD_FLOAT"
+                }
+
+                "ApplyModifier"
+                {
+                    "ModifierName"      "retcon_return_state_modifier"
+                    "Target"            "%TARGET"
+                    "Duration"          "%duration"
+
+                    "Params"
+                    {
+                        "targetPosition"
+                        {
+                            "type"  "FIELD_OBJECT"
+                            "value" "%targetPosition"
+                        }
+                        "targetHealth"
+                        {
+                            "type"  "FIELD_FLOAT"
+                            "value" "%targetHealth"
+                        }
+                    }
+                }
+
+                "RemoveModifier"
+                {
+                    "ModifierName"  "retcon_save_state_modifier"
+                    "Target"        "%TARGET"
+                }
+            }
+        }
+
+        "retcon_return_state_modifier"
+        {
+            "Icon"          "Summoned"
+            "IconPriority"  "20"
+            
+            "OnTurnFinished"
+            {
+                "AttachEffect"
+                {
+                    "EffectName"    "SorceressGolemSummonFXMega"
+                    "Target"        "unitPosition(%TARGET)"
+                }
+
+                "MoveUnit"
+                {
+                    "Target"        "%TARGET"
+                    "Position"      "%targetPosition"
+                }
+
+                "AttachEffect"
+                {
+                    "EffectName"    "SorceressGolemSummonFXMega"
+                    "Target"        "%targetPosition"
+                }
+
+                "Conditional"
+                {
+                    "Condition" "stat(%TARGET, #health) < %targetHealth"
+                    "Actions"
+                    {
+                        "Heal"
+                        {
+                            "Target"        "%TARGET"
+                            "HealAmount"    "%targetHealth - stat(%TARGET, #health)"
+                        } 
+                        
+                        "AttachEffect"
+                        {
+                            "EffectName" "HealingFXMega"
+                            "Target" "%TARGET"
+                        } 
+                    }
+                }
+
+                "RemoveModifier"
+                {
+                    "ModifierName"  "retcon_return_state_modifier"
+                    "Target"        "%TARGET"
+                }
+            }
+        }
+
+        
+        
         "retcon_shield_modifier"
         {
             "Tags" "shield"

@@ -9,7 +9,7 @@
 "SKILL_time_wizard_entropy_beam_NAME" = "Entropy Beam"
 "SKILL_time_wizard_entropy_beam_DESCRIPTION" = "Targets an ally or enemy, granting them speed or <style="concept">slowing</style> them, respectively."
 "SKILL_time_wizard_entropy_beam_DESCRIPTION_EPIC" = "<style="epic">EPIC:</style>"
-"SKILL_time_wizard_entropy_beam_DESCRIPTION_DATA" = "Ally speed: <style="buff">+{extraSpeed}</style>\nEnemy slow: <style="damage">{reducedSpeed}</style>\nEntropy duration: <style="highlight"> {duration} {icon#turns}</style>\nRange: <style="highlight">{AbilityCastRange}</style>"
+"SKILL_time_wizard_entropy_beam_DESCRIPTION_DATA" = "Ally speed: <style="buff">+{extraSpeed}</style>\nEnemy slow: <style="damage">-{reducedSpeed}</style>\nEntropy duration: <style="highlight"> {duration} {icon#turns}</style>\nRange: <style="highlight">{AbilityCastRange}</style>"
 
 "SKILL_time_wizard_potentiality_rune_NAME" = "Potentiality Rune"
 "SKILL_time_wizard_potentiality_rune_DESCRIPTION" = "Applies a magic rune to an enemy. When they are next hit, they will be <style="concept">stunned</style>."
@@ -17,8 +17,8 @@
 "SKILL_time_wizard_potentiality_rune_DESCRIPTION_DATA" = "Stun duration: <style="highlight"> {stunDuration} {icon#turns}</style>\nRange: <style="highlight">{AbilityCastRange}</style>"
 
 "SKILL_time_wizard_retcon_NAME" = "Retcon"
-"SKILL_time_wizard_retcon_DESCRIPTION" = "Applies a shield to an ally that <style="buff">absorbs 100% of the next damage received</style>."
-"SKILL_time_wizard_retcon_DESCRIPTION_DATA" = "Turns the absorbed damage into armor.\nRange: <style="highlight">{AbilityCastRange}</style>"
+"SKILL_time_wizard_retcon_DESCRIPTION" = "Casts a spell on an ally. At the end of that ally's turn, they will be returned to their starting hex and damage taken <style="highlight">that turn</style> will be healed back."
+"SKILL_time_wizard_retcon_DESCRIPTION_DATA" = "Duration: <style="highlight"> {duration} {icon#turns}</style>\nRange: <style="highlight">{AbilityCastRange}</style>"
 
 "SKILL_time_wizard_sands_of_time_NAME" = "Sands of Time"
 "SKILL_time_wizard_sands_of_time_DESCRIPTION" = "Summons swirling sand in a selected hex and random adjacent hexes. Enemies who walk across it are <style="concept">slowed</style>. If they end their turn on the tile, they are put <style="concept">asleep</style>."
@@ -47,6 +47,12 @@
 
 "COMBAT_MODIFIER_retcon_shield_modifier_TITLE" = "Retcon Shield"
 "COMBAT_MODIFIER_retcon_shield_modifier_DESCRIPTION" = "The next attack on this unit will be negated and turned into armor."
+
+"COMBAT_MODIFIER_retcon_save_state_modifier_TITLE" = "Superposition"
+"COMBAT_MODIFIER_retcon_save_state_modifier_DESCRIPTION" = "At the end of this unit's turn, they will be teleported to their started hex and healed of any damage lost."
+
+"COMBAT_MODIFIER_retcon_return_state_modifier_TITLE" = "Superposition"
+"COMBAT_MODIFIER_retcon_return_state_modifier_DESCRIPTION" = "At the end of this unit's turn, they will be teleported to their started hex and healed of any damage lost."
 
 "COMBAT_MODIFIER_retcon_armor_modifier_TITLE" = "Retcon Armor"
 "COMBAT_MODIFIER_retcon_armor_modifier_DESCRIPTION" = "This unit has extra armor."

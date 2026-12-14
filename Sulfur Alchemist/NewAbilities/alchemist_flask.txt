@@ -914,6 +914,23 @@
                             "EffectName"            "FireballExplosionFXMega"
                             "Target"                "%TARGET"
                         }
+                        "Hit"
+                        {
+                            "Target"        "%TARGET"
+                            "Tags"          "stringList(#PROJECTILE, #TARGETED)"
+
+                            "InitActions"
+                            {
+                                "AddDamage"
+                                {
+                                    "Type"          "DAMAGE_PHYSICAL" 
+                                    "Damage"        "%flaskDamage"
+                                }
+                            }
+                            "Actions"
+                            {
+                            }
+                        }
                         "ActOnTargets"
                         {
                             "Target"
@@ -921,6 +938,7 @@
                                 "Center"        "unitPosition(%TARGET)"
                                 "Radius"        "%area"
                                 "Teams"         "TEAM_ENEMY"
+                                "ExcludedUnits" "objectList(%TARGET)"
                             }
                             "IteratorName" "#newTarget"
                             "Actions"    

@@ -20,7 +20,7 @@
 		"health_max" "4"
 		"armor_max" "0"
 		"armor_regen_per_turn" "2"
-		"baseDamage"  "0"
+		"baseDamage"  "1"
 
 		"rangedAttackRange" "5"
 			
@@ -84,7 +84,7 @@
 		"armor_regen_per_turn" "3"
 		"armor_gain_passTurn" "0"
 
-		"baseDamage"  "0"
+		"baseDamage"  "1"
 
 		"rangedAttackRange" "6" 
 		"walkSpeed" "2"
@@ -106,7 +106,7 @@
 		"armor_regen_per_turn" "4"
 		"armor_gain_passTurn" "0"
 
-		"baseDamage"  "0"
+		"baseDamage"  "1"
 
 		"rangedAttackRange" "6"
 		"walkSpeed" "3"

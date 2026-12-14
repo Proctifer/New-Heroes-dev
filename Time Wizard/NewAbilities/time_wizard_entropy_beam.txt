@@ -15,14 +15,14 @@
     {
         "01"
         {
-            "var_type"          "FIELD_FLOAT"
-            "reducedSpeed"      "-1"
+            "var_type"          "FIELD_EXPRESSION"
+            "reducedSpeed"      "ceil(stat(%CASTER, #attackDamage)/2)"
         }
 
         "02"
         {
-            "var_type"          "FIELD_FLOAT"
-            "extraSpeed"        "1"
+            "var_type"          "FIELD_EXPRESSION"
+            "extraSpeed"        "ceil(stat(%CASTER, #attackDamage)/2)"
         }
 
         "03"
@@ -45,6 +45,21 @@
             "SourcePos"             "unitPosition(%SOURCE, #CastPoint)"
             "TargetPos"             "unitPosition(%TARGET, #Chest)"
             "Model"                 "SorceressExoburstRayProjectile"
+
+            "Params"
+            {
+                "reducedSpeed"
+                {
+                    "type"  "FIELD_FLOAT"
+                    "value" "expr(%reducedSpeed) * -1"
+                }
+                
+                "extraSpeed"
+                {
+                    "type"  "FIELD_FLOAT"
+                    "value" "expr(%extraSpeed)"
+                }
+            }
         }
     }
 
@@ -77,6 +92,15 @@
                             "ModifierName"      "entropy_debuff_modifier"
                             "Target"            "%TARGET"
                             "Duration"          "%duration"
+
+                            "Params"
+                            {
+                                "reducedSpeed"
+                                {
+                                    "type"  "FIELD_FLOAT"
+                                    "value" "%reducedSpeed"
+                                }
+                            }
                         }
                     }
 
@@ -93,6 +117,15 @@
                             "ModifierName"      "entropy_buff_modifier"
                             "Target"            "%TARGET"
                             "Duration"          "%duration"
+
+                            "Params"
+                            {
+                                "extraSpeed"
+                                {
+                                    "type"  "FIELD_FLOAT"
+                                    "value" "%extraSpeed"
+                                }
+                            }
                         }
                     }
                 }

@@ -207,13 +207,6 @@
         {
             "OnTurnFinished"
             {
-                "SetStat"
-                {
-                    "Target" 	    "%SOURCE"
-                    "Stat" 		    "#currentBolts"
-                    "Value" 	    "0"
-                }
-
                 "RemoveModifier"
                 {
                     "ModifierName"			"archmage_bolt_controller"

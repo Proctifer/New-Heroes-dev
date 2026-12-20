@@ -15,6 +15,7 @@
 "SKILL_musketeer_sniper_shot_NAME" = "Sniper Shot"
 "SKILL_musketeer_sniper_shot_DESCRIPTION" = "The truest shot to ever pierce the air, dealing damage equal to a percentage of the target's max health."
 "SKILL_musketeer_sniper_shot_DESCRIPTION_DATA" = "Damage: <style="rangeofdamage">{minPercentage}% - {maxPercentage}% {icon#damagePhysical}</style>\nRange: <style="highlight">{AbilityCastRange}</style>"
+"SKILL_musketeer_sniper_shot_DESCRIPTION_EXTRA" = "<style="extra">Cannot target bosses.</style>"
 
 "SKILL_musketeer_silver_bullet_NAME" = "Silver Bullet"
 "SKILL_musketeer_silver_bullet_DESCRIPTION" = "The Musketeer loads his next shot with a silver bullet, allowing him to deal true damage with all types of attacks this turn."

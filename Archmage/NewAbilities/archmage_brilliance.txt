@@ -54,6 +54,16 @@
 			"Icon"					"EtherealLink"
 			"IconPriority"			"25"
 			"Tags"					"bolt_tracker"
+
+			"OnRemoved"
+			{
+				"SetStat"
+                {
+                    "Target" 	    "%SOURCE"
+                    "Stat" 		    "#currentBolts"
+                    "Value" 	    "0"
+                }
+			}
 		}
         
         "archmage_unmoved_modifier"

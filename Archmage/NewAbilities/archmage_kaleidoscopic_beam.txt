@@ -9,7 +9,7 @@
     
     "AnimationID"                   "SpellCastA"
     "Icon"                          "KaleidoscopicBeam"
-    "CastFXId"                      "ArcaneMagicMissileCastFXMega"
+    "CastFXId"                      "WitchDoctorWildBlastCastFXMega"
 
     "AbilitySpecial"
     {
@@ -28,11 +28,6 @@
 
     "OnAbilityAction"
     {
-        "PlaySound"
-        {
-            "Sound" "#krl_sfx_teslaCombat_chainLightningProjectile"
-        }
-        
         "CreateObjectList"
         {
             "Name"              "#hitUnits"
@@ -43,7 +38,7 @@
 			"Target"                "%TARGET"
 			"SourcePos"             "unitPosition(%SOURCE, #CastPoint)"
 			"TargetPos"             "unitPosition(%TARGET, #Chest)"
-			"Model"                 "ArcaneDesintegrateRayProjectile"
+			"Model"                 "TelekinesisRayProjectile"
 
 			"Params" 
 			{
@@ -130,7 +125,7 @@
                                     "Target"                "%newTarget"
                                     "SourcePos"             "unitPosition(%TARGET, #Chest)"
                                     "TargetPos"             "unitPosition(%newTarget, #Chest)"
-                                    "Model"                 "ArcaneMageRayProjectile"
+                                    "Model"                 "TelekinesisRayProjectile"
 
                                     "Params" 
                                     {

@@ -8,7 +8,7 @@
     "AbilityAPCost"     		"1"
     "AnimationID"   			"SpellCastA"
     "Icon" 						"Dissipate"
-    "CastFXId" 					"ArcaneMageTeleportCastFXMega"
+    "CastFXId" 					"WitchDoctorWildBlastCastFXMega"
    
     "AbilitySpecial"
 	{
@@ -31,7 +31,7 @@
 		
 		"AttachEffect"
         {
-            "EffectName"	"ArcaneMageTeleportOutFXMega"
+            "EffectName"	"KrumLightningTeleportOutFXMega"
             "Target"		"%targetPosition"
         }
 
@@ -39,6 +39,33 @@
         {
             "Target"		"%TARGET"
             "Position"		"newPoint(1000, 1000, 0)"
+        }
+
+        "SpawnUnit"
+        {
+            "UnitName"                  "#DummyUnit"
+            "Position"                  "%targetPosition"
+            "UnitGroup"                 "unitGroup(%CASTER)"
+            "IsAI"                      "isAI(%CASTER)"
+            "AddToInitiativeOrder"      "0"
+
+            "OnSpawn"
+            {
+                "Knockback" 
+                {
+                    "Target"    "%UNIT"
+                    "Center"    "unitPosition(%SOURCE)"
+                    "Strength"  "1"
+                }
+
+                "SetToContext"
+                {
+                    "Context"		"currentContext()"
+                    "Key"			"#dummyGuy"
+                    "Value"			"%UNIT"
+                    "Type"			"FIELD_OBJECT"
+                }
+            }
         }
 		
 		"Conditional"
@@ -58,7 +85,7 @@
 						"ApplyModifier"
 						{
 							"ModifierName"      "modifier_stunned"
-							"Target"            "%TARGET"
+							"Target"            "%HITTARGET"
 							"Duration"          "expr(%stunDuration)
 							"Refresh"           "1"
 						}
@@ -75,15 +102,19 @@
                 "MoveUnit"
 				{
 					"Target"        "%TARGET"
-					"Position"    	"%targetPosition"
+					"Position"    	"unitPosition(%dummyGuy)"
 				} 
 
                 "AttachEffect"
                 {
-                    "EffectName"        "ArcaneMageTeleportInFXMega"
-                    "Target"            "%targetPosition"
+                    "EffectName"        "KrumLightningTeleportOutFXMega"
+                    "Target"            "unitPosition(%dummyGuy)"
                 }
 
+                "KillUnit"
+                {
+                    "Target"           "%dummyGuy"
+                }
 			}
 		}
     }

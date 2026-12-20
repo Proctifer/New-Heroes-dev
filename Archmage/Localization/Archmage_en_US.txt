@@ -12,7 +12,7 @@
 "SKILL_archmage_release_DESCRIPTION_EPIC" = "<style="epic">EPIC</style>: The attack deals area damage if the Archmage uses this skill without moving."
 
 "SKILL_archmage_alter_reality_NAME" = "Dissipate"
-"SKILL_archmage_alter_reality_DESCRIPTION" = "Phases an enemy in and out of reality itself, leaving them stunned."
+"SKILL_archmage_alter_reality_DESCRIPTION" = "Phases an enemy in and out of reality itself, applying <style="concept">knockback</style> and leaving them <style="concept">stunned</style>."
 "SKILL_archmage_alter_reality_DESCRIPTION_DATA" = "Stun duration: <style="highlight">{stunDuration}</style> {icon#turns}\nRange: <style="highlight">{AbilityCastRange}</style>"
 
 "SKILL_archmage_magical_railgun_NAME" = "Magnifying Beam"

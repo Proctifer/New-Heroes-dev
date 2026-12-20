@@ -8,28 +8,22 @@
         "01"
         {
             "var_type"          "FIELD_FLOAT"
-            "heal"              "2"
-        }
-
-        "02"
-        {
-            "var_type"          "FIELD_FLOAT"
             "extraDamage"       "1"
         }
 
-        "03"
+        "02"
         {
             "var_type"          "FIELD_EXPRESSION"
             "threshold"         "stat(%CASTER, #health_max)"
         }
 
-        "04"
+        "03"
         {
             "var_type"          "FIELD_FLOAT"
-            "physicalReduction" "-1"
+            "physicalReduction" "-2"
         }
 
-        "05"
+        "04"
         {
             "var_type"          "FIELD_FLOAT"
             "armorRegen"        "1"
@@ -40,8 +34,6 @@
     {
         "alric_toughness_trait_provider"
         {
-            "Passive" "1"
-
             "OnStartFight"
             {
                 "Conditional"
@@ -108,17 +100,6 @@
                 }
            }
         }
-
-        "toughness_trait_extra_damage"
-        {
-            "Icon"          "Martyr"
-            "IconPriority"  "50"
-
-            "PropertiesAdd"
-            {
-                "extraDamage" "1"
-            }
-        }
         
         "toughness_trait_resistance"
         {
@@ -148,6 +129,92 @@
                         }
                     }
                 }
+            }
+        }
+
+        "toughness_trait_scaling_resistance"
+        {
+            "Passive" "1"
+
+            "OnHitPreProcessDamages"
+            {
+                "Conditional"
+                {
+                    "Condition" "hitConnected(%HIT) && (hitDamageOfType(%HIT, @DamageType(DAMAGE_PHYSICAL)) > 0 || hitDamageOfType(%HIT, @DamageType(DAMAGE_ARMOR)) > 0)"
+                    "Actions"
+                    {
+                        "SetToContext"
+                        {
+                            "Context"       "currentContext()"
+                            "Type"          "FIELD_INTEGER"
+                            "Key"           "#numberOfEnemies"
+                            "Value"         "0" 
+                        }
+                        
+                        "ActOnTargets"
+                        {
+                            "Target"
+                            {
+                                "Center"        "%ATTACKED"
+                                "Radius"        "1"
+                                "Teams"         "TEAM_ENEMY"
+                                "MaxTargets"    "3"
+                                "Random"        "0"
+                                "ExcludedUnits" "objectList(%ATTACKED)"
+                            }
+
+                            "IteratorName" "#enemy"
+                        
+                            "Actions"    
+                            {
+                                "SetToContext"
+                                {
+                                    "Context"       "currentContext()"
+                                    "Type"          "FIELD_INTEGER"
+                                    "Key"           "#numberOfEnemies"
+                                    "Value"         "%numberOfEnemies + 1"
+                                }
+                            }
+                        }
+
+                        "Conditional"
+                        {
+                            "Condition" "%numberOfEnemies < 3 && %numberOfEnemies > 0"
+                            
+                            "Actions"
+                            {
+                                "AttachEffect"
+                                {
+                                    "EffectName"        "MartyrsInspirationShieldFXMega"
+                                    "Target"            "%ATTACKED"
+                                }
+
+                                "AddDamage"
+                                {
+                                    "Type"              "DAMAGE_PHYSICAL"
+                                    "Damage"            "%physicalReduction + %numberOfEnemies - 1"
+                                }
+
+                                "AddDamage"
+                                {
+                                    "Type"              "DAMAGE_ARMOR"
+                                    "Damage"            "%physicalReduction + %numberOfEnemies - 1"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        "toughness_trait_extra_damage"
+        {
+            "Icon"          "Martyr"
+            "IconPriority"  "50"
+
+            "PropertiesAdd"
+            {
+                "extraDamage" "1"
             }
         }
         

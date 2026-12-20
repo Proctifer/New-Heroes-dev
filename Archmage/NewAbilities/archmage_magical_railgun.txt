@@ -32,17 +32,12 @@
 
     "OnAbilityAction"
     {
-        "PlaySound"
-        {
-            "Sound" "#krl_sfx_combatArcaneMage_arcaneRay_loop"
-        }
-
         "TrackingProjectile"
         {
             "Target"               	"%TARGET"
             "SourcePos"             "unitPosition(%SOURCE, #CastPoint)"
             "TargetPos"             "unitPosition(%TARGET, #Chest)"
-            "Model"					"ArcaneMageRayProjectile"
+            "Model"					"TelekinesisRayProjectile"
 
             "Params" 
             {

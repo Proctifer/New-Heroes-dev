@@ -135,6 +135,12 @@
                         {
                             "Target"        "%TARGET"
                         }
+
+                        "ApplyModifier"
+                        {
+                            "ModifierName"    "disable_unit_modifier"
+                            "Target"          "%TARGET"
+                        }
                     }
                 }
             }

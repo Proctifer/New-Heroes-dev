@@ -2,7 +2,7 @@
 {
 	"AbilityBehavior"               "UNIT_TARGET"
     "AnimationID"                   "SpellCastA"
-    "CastFXId"                      "ArcaneMageDesintegrateCastFXMega"
+    "CastFXId"                      "WitchDoctorWildBlastCastFXMega"
     "Icon"                          "MagnifyingBeam" 
 
     "AbilityTeamFilter"          	"TEAM_ENEMY"

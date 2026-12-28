@@ -39,13 +39,7 @@
 
     "OnAbilityAction"
     {
-		"ApplyModifier"
-        {
-            "ModifierName"          "archmage_bolt_controller"
-            "Target"                "%SOURCE"
-        }
-        
-        "TrackingProjectile"
+		"TrackingProjectile"
         {
             "Target"                "%TARGET"
             "SourcePos"             "unitPosition(%SOURCE, #Head)"
@@ -58,6 +52,12 @@
                 {
                     "type"          "FIELD_FLOAT"
                     "value"         "expr(%damage)"
+                }
+
+                "epicDamage" 
+                {
+                    "type"          "FIELD_FLOAT"
+                    "value"         "expr(%epicDamage)"
                 }
 
                 "firstProjectile"
@@ -96,7 +96,7 @@
         "RemoveModifier"
         {
             "ModifierTag"			"bolt_tracker"
-            "Target"				"%SOURCE"
+            "Target"				"%CASTER"
         }
     }
 
@@ -187,7 +187,7 @@
                                                 "AddDamage"
                                                 {
                                                     "Type"        "DAMAGE_MAGICAL"
-                                                    "Damage"      "expr(%epicDamage)"
+                                                    "Damage"      "%epicDamage"
                                                 }
                                             }
                                         }
@@ -196,21 +196,6 @@
                             }
 						}
                     }
-                }
-            }
-        }
-    }
-
-    "Modifiers"
-    {
-        "archmage_bolt_controller"
-        {
-            "OnTurnFinished"
-            {
-                "RemoveModifier"
-                {
-                    "ModifierName"			"archmage_bolt_controller"
-                    "Target"				"%TARGET"
                 }
             }
         }

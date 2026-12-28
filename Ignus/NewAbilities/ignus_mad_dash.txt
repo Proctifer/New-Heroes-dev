@@ -5,7 +5,7 @@
     "AbilityBehavior"   "POINT_TARGET | AOE | NEEDS_CLEAR_TERRAIN | DOESNT_CONSUME_MOVE | FAKE_ACTION"
 
     "AnimationID"           "Attack"
-    "CastFXId"              "BullRushCastFXMega"
+    "CastFXId"              "AbyssalBlastChargeFXMega"
     "Icon"                  "MadDash" 
 
     "AbilityAOETeamFilter"  "TEAM_ENEMY"
@@ -46,13 +46,19 @@
         "04"
         {
             "var_type"          "FIELD_INTEGER"
-            "burnDuration"          "2"
+            "burnDuration"      "2"
         }
 
         "05"
         {
             "var_type"          "FIELD_INTEGER"
-            "epicHeal"              "1"
+            "epicHeal"          "1"
+        }
+
+        "06"
+        {
+            "var_type"          "FIELD_INTEGER"
+            "cooldownOffset"    "1"
         }
     }
 
@@ -65,9 +71,6 @@
             "SourcePos"             "unitPosition(%SOURCE, #Chest)"
             "TargetPos"             "%TARGET"
 
-
-
-
             "TargetFilter"
             {
                 "Radius"     "0"
@@ -75,7 +78,7 @@
                 "ExcludedUnits" "objectList(%SOURCE)"
                 "Width" "expr(%width)"
                 "Kind" "RANGE_TUNNEL"
-           }
+            }
 
             "Params" 
             {
@@ -103,11 +106,10 @@
 
     "OnProjectileHitUnit" 
     {
-
         "Hit"
         {
             "Target" "%TARGET"
-            "EffectName" "BullRushHitFXMega" 
+            "EffectName" "FireballHitFXMega" 
             "Tags" "stringList(#MELEE, #AOE)"
 
             "InitActions"
@@ -121,29 +123,6 @@
 
             "Actions"
             {
-                "Conditional"
-                {
-                    "Condition" "hasModifier(%HITSOURCE, #ignus_burnout_modifier)"
-                    "Actions"
-                    {
-                        "MarkHitLegendary"
-                        {
-                        }
-
-                        "Heal"
-                        {
-                            "Target"        "%HITSOURCE"
-                            "HealAmount"    "%epicHeal"
-                        }
-
-                        "AttachEffect"
-                        {
-                            "EffectName"    "HealingFXMega"
-                            "Target"        "%HITSOURCE"
-                        }
-                    }
-                }
-                
                 "ApplyModifier"
                 {
                     "ModifierName"  "modifier_burning"
@@ -151,7 +130,6 @@
                     "burnDuration"      "%burnDuration"
                     "Refresh"       "1"
                 }
-
             }
         }
 
@@ -172,6 +150,24 @@
         {
             "ModifierName"    "disable_unit_modifier"
             "Target"          "%SOURCE"
+        }
+
+        "Conditional"
+        {
+            "Condition" "hasModifier(%SOURCE, #ignus_burnout_modifier)"
+            "Actions"
+            {
+                "HitLegendaryTriggered"
+                {
+                    "Unit"              "%SOURCE"
+                }
+
+                "OffsetCooldown"
+                {
+                    "Target" "%SOURCE"
+                    "Offset" "0-%cooldownOffset"
+                }
+            }
         }
     }
 }
